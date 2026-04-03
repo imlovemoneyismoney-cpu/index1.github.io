@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<title>For You ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Mitr;background:#000;color:#fff;overflow-x:hidden}
+section{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0;transform:scale(0.9) translateY(60px);filter:blur(10px);transition:1s;padding:20px}
+section.show{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
+h1{font-size:1.8rem;margin:20px 0;max-width:90%}
+button{font-family:Mitr; border-radius:999px;padding:10px 20px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.img{width:70vw;max-width:300px;border-radius:12px;filter:grayscale(100%);transition:.5s}
+.img:hover{filter:grayscale(0);transform:scale(1.05)}
+.heart{position:fixed;bottom:-20px;animation:float 5s linear infinite}
+@keyframes float{to{transform:translateY(-100vh);opacity:0}}
+.overlay{font-family:Mitr;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;justify-content:center;align-items:center;z-index:999;color:#fff;flex-direction:column}
+.overlay button{font-family:Mitr;margin-top:20px;  border-radius:999px;}
+
+</style>
+</head>
+<body>
+
+<!-- intro -->
+<div class="overlay" id="intro">
+  <h1>กดเพื่อเริ่มดูอะไรบางอย่าง...</h1>
+  <button onclick="start()">เริ่ม</button>
+  
+</div>
+
+<audio id="bgm" loop>
+<source src="WWJ - จีบอยู่เผื่อไม่รู้ (How cute!) [Lyric Video].mp4">
+</audio>
+
+<script>
+const texts = [
+"สวัสดี...",
+"เราก็ไม่มีอะไรมาก",
+"แต่เราอยากให้ทุกคนรับรู้",
+"ว่าเราเบื่อแค่ไหน...",
+"ที่มี อีแก่ บ้าเด็ก",
+"มันมาอวดเด็กให้อ่านทุกๆ วัน",
+"พูมไม่ใช่ ฮีโร่...",
+"ยังไม่ใช่",
+"อันนี้ก็ยัง...",
+"หรือจะเป็นนักเวทย์มนต์",
+"อันนี้ก็ยัง",
+"แต่พูมเป็นเด็กแว่น...ของพี่มิกิ",
+"เริ่มละ",
+"เรามาดูระดับความคลั่งรักของพี่มิกิ",
+"พูมเป็นเด็กน่ารักแก้มป่อง",
+"พูมเป็นนักมายากล",
+"เล่นทีไรพี่มิกิต้องยิ้ม",
+"กินข้าวก็เห็นแต่หน้าพูม",
+"อยากกัดแก้มพูม",
+"อยากจุ๊บๆ",
+"อยากขย้ำแบบแม่เสือ",
+"แต่พี่มิกิทำไม่ได้",
+"สิ่งเดียวที่ทำได้คือ",
+"เล่าความน่ารักของพูมให้กูฟังเนี่ยยย",
+"สุดท้ายและจริงๆ",
+"มาดูความรักกัน",
+"ไปกันต่อ...",
+"พอเถอะ",
+"ยังอีกกกก...",
+"ยังมีอีกหรอเนี่ยยย",
+"จะน่ารักเท่าไหนอีกกก",
+"แต่แค่นี้ก็รักมากแล้ว ❤️"
+];
+
+// ใส่ชื่อรูปตามลำดับหน้า (แก้ชื่อไฟล์ตรงนี้)
+const images = [
+"imghahaha/bio1.jpg",   // สวัสดี...
+"imghahaha/bio2.jpg",   // เราก็ไม่มีอะไรมาก
+"imghahaha/bio3.jpg",   // อยากให้ทุกคนรับรู้
+"imghahaha/bio4.jpg",   // เบื่อแค่ไหน
+"imghahaha/bio5.jpg",   // อีแก่บ้าเด็ก
+"imghahaha/dek1.jpg",   // อวดเด็กทุกวัน
+"imghahaha/bio6.jpg",   // พูมไม่ใช่ฮีโร่
+"imghahaha/nois1.jpg",   // ยังไม่ใช่
+"imghahaha/bio7.jpg",   // อันนี้ก็ยัง
+"imghahaha/bio8.jpg",  // นักเวทย์
+"imghahaha/nono1.jpg",  // อันนี้ก็ยัง
+"imghahaha/bio9.jpg",  // เด็กแว่นของพี่มิกิ
+"imghahaha/bio3.jpg",  // เริ่มละ
+"imghahaha/bio11.jpg",  // ระดับความคลั่งรัก
+"imghahaha/bio10.jpg",  // เด็กน่ารักแก้มป่อง
+"imghahaha/bio12.jpg",  // นักมายากล
+"imghahaha/bio13.jpg",  // ยิ้มแก้มปริ
+"imghahaha/bio18.jpg",  // กินข้าวก็เห็นแต่หน้า
+"imghahaha/aaa.jpg",  // อยากกัดแก้ม
+"imghahaha/bio19.jpg",  // อยากจุ๊บๆ
+"imghahaha/bio21.jpg",  // อยากขย้ำ
+"imghahaha/bio22.jpg",  // ทำไม่ได้
+"imghahaha/bio23.jpg",  // สิ่งเดียวที่ทำได้
+"imghahaha/bio24.jpg",  // เล่าความน่ารัก
+"imghahaha/bio25.jpg",  // สุดท้าย
+"imghahaha/bio26.jpg",  // มาดูความรัก
+"imghahaha/bio27.png",  // ไปกันต่อ
+"imghahaha/bio28.png",  // พอเถอะ
+"imghahaha/bio29.png",  // ยังอีกกกก...
+"imghahaha/bio30.png",  // "ยังมีอีกหรอเนี่ยยย",
+"imghahaha/bio31.png",  // จะน่ารักเท่าไหนอีกกก
+"imghahaha/bio32.png"   // รักมากแล้ว ❤️
+];
+
+const container = document.body;
+
+texts.forEach((t,i)=>{
+let sec=document.createElement('section');
+sec.className='page';
+
+let imgHTML = images[i] ? `<img class='img' src='${images[i]}'>` : '';
+
+sec.innerHTML=`
+${imgHTML}
+<h1 class='type'>${t}</h1>
+${i !== texts.length-1 ? "<button onclick='nextPage()'>ไปกันต่อ</button>" : ""}
+`;
+
+container.appendChild(sec);
+});
+
+let pages=document.querySelectorAll('.page');
+let current=0;
+
+function start(){
+document.getElementById('intro').style.display='none';
+bgm.volume=0;
+bgm.play();
+fadeMusic();
+showPage(0);
+}
+
+function fadeMusic(){
+let v=0;
+let fade=setInterval(()=>{
+if(v<1){v+=0.02;bgm.volume=v}else clearInterval(fade);
+},200);
+}
+
+function showPage(i){
+pages.forEach(p=>p.classList.remove('show'));
+pages[i].classList.add('show');
+typeWriter(pages[i].querySelector('.type'));
+}
+
+function nextPage(){
+if(current<pages.length-1){
+current++;
+showPage(current);
+window.scrollTo({top:window.innerHeight*current,behavior:'smooth'});
+}
+}
+
+function typeWriter(el){
+if(!el)return;
+let text=el.innerText;el.innerText='';let i=0;
+(function t(){if(i<text.length){el.innerText+=text[i++];setTimeout(t,40)}})();
+}
+
+function heart(){
+let h=document.createElement('div');
+h.className='heart';
+h.innerHTML='💖';
+h.style.left=Math.random()*100+'vw';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,400);
+
+</script>
+
+</body>
+</html>
